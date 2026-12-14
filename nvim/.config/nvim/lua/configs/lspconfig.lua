@@ -9,6 +9,7 @@ lspconfig.servers = {
     "bashls",
     "basedpyright",
     "cssls",
+    "djlsp",
     "docker_compose_language_service",
     "dockerls",
     "gopls",
@@ -119,7 +120,7 @@ vim.lsp.config("basedpyright", {
     settings = {
         python = {
             venvPath = ".",
-            venv = "venv",
+            venv = ".venv",
         },
         basedpyright = {
             analysis = {
@@ -190,6 +191,18 @@ vim.lsp.config("denols", {
     },
 })
 vim.lsp.enable("denols")
+
+-- Django-template-LSP custom settings
+vim.lsp.config("djlsp", {
+    on_attach = on_attach,
+    on_init = on_init,
+    capabilities = capabilities,
+    filetypes = { "html", "htmldjango" },
+    init_options = {
+        django_settings_module = "config.settings", -- Points to config/settings.py
+    },
+})
+vim.lsp.enable("djlsp")
 
 -- Docker compose LSP custom settings
 vim.lsp.config("docker_compose_language_service", {
@@ -384,7 +397,7 @@ vim.lsp.enable("nginx_language_server")
 vim.lsp.config("ruff", {
     on_attach = function(client, bufnr)
         client.server_capabilities.hoverProvider = false
-        client.server_capabilities.diagnosticsProvider = false -- nvim-lint handles this
+        -- client.server_capabilities.diagnosticsProvider = false -- nvim-lint handles this
         on_attach(client, bufnr)
     end,
     on_init = on_init,

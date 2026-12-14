@@ -1,1 +1,0 @@
-unset ANDROID_SDK_ROOT

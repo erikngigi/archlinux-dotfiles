@@ -24,7 +24,8 @@ end
 
 require("mason-lspconfig").setup({
     ensure_installed = all_servers,
-    automatic_installation = {
-        exclude = { "pyright", "kotlin_lsp" },
-    },
+    automatic_enable = false,
+    -- automatic_installation = {
+    -- exclude = { "pyright", "kotlin_lsp" },
+    -- },
 })

@@ -26,7 +26,7 @@ export PATH="$HOME/.cargo/bin:$PATH"
 export PATH="$HOME/.scripts:$HOME/.scripts/terraform:$PATH"
 
 # Flutter
-export PATH="$HOME/.local/bin/flutter/bin:$PATH"
+# export PATH="$HOME/.local/bin/flutter/bin:$PATH"
 
 # Android SDK
 # export ANDROID_HOME="$HOME/.local/bin/android-sdk"
@@ -38,7 +38,7 @@ export JAVA_HOME="/usr/lib/jvm/java-26-openjdk"
 export PATH="$JAVA_HOME/bin:$PATH"
 
 # Mason (Neovim)
-export PATH="$HOME/.local/share/nvim/mason/bin:$PATH"
+# export PATH="$HOME/.local/share/nvim/mason/bin:$PATH"
 
 # Custom Conda Tweaks
 export CONDA_MAX_THREADS=4

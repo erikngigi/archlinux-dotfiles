@@ -1,75 +1,30 @@
-[bell]
-animation = "EaseOutExpo"
-color = "#ffffff"
-duration = 0
-
-# [colors]
-# draw_bold_text_with_bright_colors = true
-
-#   [colors.bright]
-#   black = "#808080"
-#   blue = "#0066ff"
-#   cyan = "#00ffff"
-#   green = "#33ff00"
-#   magenta = "#cc00ff"
-#   red = "#fe0100"
-#   white = "#FFFFFF"
-#   yellow = "#feff00"
-
-#   [colors.cursor]
-#   cursor = "#ffffff"
-#   text = "#F81CE5"
-
-#   [colors.normal]
-#   black = "#000000"
-#   blue = "#0066ff"
-#   cyan = "#00ffff"
-#   green = "#33ff00"
-#   magenta = "#cc00ff"
-#   red = "#fe0100"
-#   white = "#d0d0d0"
-#   yellow = "#feff00"
-
-  # [colors.primary]
-  # background = "#000000"
-  # foreground = "#ffffff"
-
-[debug]
-log_level = "Warn"
-persistent_logging = false
-print_events = false
-render_timer = false
-
-[env]
-WINIT_X11_SCALE_FACTOR = "1.0"
-TERM = "xterm-256color"
-
 [font]
 size = 14.0
+builtin_box_drawing = true
 
-  [font.normal]
-  family = "JetBrainsMono Nerd Font"
-  style = "Medium"
+[font.normal]
+family = "JetBrainsMono Nerd Font"
+style = "Regular"
 
-  [font.italic]
-  family = "JetBrainsMono Nerd Font"
-  style = "Italic"
+[font.italic]
+family = "JetBrainsMono Nerd Font"
+style = "Italic"
 
-  [font.bold]
-  family = "JetBrainsMono Nerd Font"
-  style = "SemiBold"
+[font.bold]
+family = "JetBrainsMono Nerd Font"
+style = "Semi Bold"
 
-  [font.bold_italic]
-  family = "JetBrainsMono Nerd Font"
-  style = "Bold Italic"
+[font.bold_italic]
+family = "JetBrainsMono Nerd Font"
+style = "Bold Italic"
 
-  [font.offset]
-  x = -1
-  y = 0
+[font.offset]
+x = -1
+y = 0
 
-  [font.glyph_offset]
-  x = 0
-  y = 0
+[font.glyph_offset]
+x = 0
+y = 0
 
 [[keyboard.bindings]]
 action = "Paste"
@@ -112,16 +67,6 @@ key = "Minus"
 mods = "Control"
 
 [[keyboard.bindings]]
-chars = "\u0002%"
-key = "V"
-mods = "Alt"
-
-[[keyboard.bindings]]
-chars = "\u0002c"
-key = "T"
-mods = "Alt"
-
-[[keyboard.bindings]]
 chars = """
 \u000e
 """
@@ -133,30 +78,30 @@ action = "Copy"
 mouse = "Middle"
 
 [scrolling]
-history = 5000
 multiplier = 1
 
 [selection]
 save_to_clipboard = false
 semantic_escape_chars = ",│`|:\"' ()[]{}<>\t"
 
+[terminal]
+osc52 = "CopyPaste"
+
 [terminal.shell]
 program = "/usr/bin/zsh"
 
 [window]
 dynamic_padding = false
-opacity = 0.7
+# padding = { x = 8, y = 8 }
+opacity = 1
 title = "Alacritty"
+decorations = "None"
 
-  [window.class]
-  general = "Alacritty"
-  instance = "Alacritty"
+[window.class]
+general = "Alacritty"
+instance = "Alacritty"
 
 [general]
 live_config_reload = true
 working_directory = "None"
-import = [
-    "~/.config/alacritty/themes/themes/hyper.toml"
-]
-
-[terminal]
+import = ["~/.config/alacritty/themes/themes/hyper.toml"]

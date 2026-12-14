@@ -192,7 +192,13 @@ return {
         },
         opts = { -- this can be an empty lua table - just showing below for clarity.
             search = {}, -- if you add your own searches, they go here.
-            options = {}, -- if you add plugin options, they go here.
+            options = {
+                enable_cached_venvs = false,
+                cached_venv_automatic_activation = false,
+                require_lsp_activation = true,
+                activate_venv_in_terminal = true, -- you already run from the venv
+                set_environment_variables = true, -- VIRTUAL_ENV is already set
+            }, -- if you add plugin options, they go here.
         },
     },
     {

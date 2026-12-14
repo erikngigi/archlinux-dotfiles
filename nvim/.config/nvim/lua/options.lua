@@ -42,6 +42,8 @@ vim.filetype.add({
         tfvars = "terraform-vars",
     },
     pattern = {
+        [".*/templates/.*%.html"] = "htmldjango",
+        [".*/templates/.*%.txt"] = "htmldjango",
         [".*/etc/nginx/.*"] = "nginx",
         [".*/nginx/.*"] = "nginx",
     },

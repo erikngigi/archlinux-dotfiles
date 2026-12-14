@@ -4,17 +4,39 @@ lint.linters_by_ft = {
     ansible = { "ansible_lint" },
     dockerfile = { "hadolint" },
     html = { "htmlhint" },
+    htmldjango = { "djlint" },
     json = { "jsonlint" },
     lua = { "luacheck" },
     make = { "checkmake" },
     markdown = { "proselint" },
-    python = { "ruff", "mypy" },
+    -- python = { "ruff", "mypy" },
+    python = { "mypy" },
     scss = { "stylelint" },
     sh = { "shellcheck" },
     systemd = { "systemdlint" },
     tex = { "vale" },
     yaml = { "yamllint" },
     zsh = { "shellcheck" },
+}
+
+-- Point mypy at the active venv instead of Mason's isolated one
+local function venv_python()
+    local venv = os.getenv("VIRTUAL_ENV")
+    if venv then
+        return venv .. "/bin/python"
+    end
+    return vim.fn.exepath("python3")
+end
+
+lint.linters.checkmake.args = {
+    unpack(lint.linters.checkmake.args),
+    "--config=" .. vim.fn.expand("~/.config/checkmake/checkmake.ini"),
+}
+
+lint.linters.hadolint.args = {
+    unpack(lint.linters.hadolint.args),
+    "--failure-threshold=warning",
+    "--ignore=DL3008,DL3009", -- ignore specific rules
 }
 
 lint.linters.luacheck.args = {
@@ -24,21 +46,27 @@ lint.linters.luacheck.args = {
     "vim",
 }
 
-lint.linters.ruff.args = {
-    "check",
-    "--no-fix",
-    "--stdin-filename",
-    function()
-        return vim.api.nvim_buf_get_name(0)
-    end,
-    "-",
+lint.linters.mypy.args = {
+    "--show-column-numbers",
+    "--show-error-end",
+    "--hide-error-codes",
+    "--hide-error-context",
+    "--no-color-output",
+    "--no-error-summary",
+    "--no-pretty",
+    "--python-executable",
+    venv_python(),
 }
 
-lint.linters.hadolint.args = {
-    unpack(lint.linters.hadolint.args),
-    "--failure-threshold=warning",
-    "--ignore=DL3008,DL3009", -- ignore specific rules
-}
+-- lint.linters.ruff.args = {
+--     "check",
+--     "--no-fix",
+--     "--stdin-filename",
+--     function()
+--         return vim.api.nvim_buf_get_name(0)
+--     end,
+--     "-",
+-- }
 
 lint.linters.shellcheck.args = {
     unpack(lint.linters.shellcheck.args),

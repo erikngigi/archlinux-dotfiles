@@ -24,4 +24,8 @@ M.ui = {
     },
 }
 
+-- M.colorify = {
+--     enabled = false,
+-- }
+
 return M

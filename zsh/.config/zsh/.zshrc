@@ -38,6 +38,9 @@ plug "$HOME/.config/zsh/zsh-vim.sh"
 plug "$HOME/.config/zsh/secrets.sh"
 plug "$HOME/.config/zsh/zsh-aliases.sh"
 
+# Custom completions
+fpath=("$HOME/.config/zsh/completions" $fpath)
+
 # Load compinit
 autoload -Uz compinit
 if [[ -n $ZDOTDIR/.zcompdump(#qN.mh+24) ]]; then
@@ -179,3 +182,5 @@ fi
 if [ -x "$(command -v tmux)" ] && [ -n "${DISPLAY}" ]; then
   [ -z "${TMUX}" ] && { tmux || tmux; } >/dev/null 2>&1
 fi
+
+. "$HOME/.local/share/../bin/env"

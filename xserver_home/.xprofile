@@ -5,6 +5,7 @@
 # Export session type
 export XDG_SESSION_TYPE=x11
 export GDK_BACKEND=x11
+export WINIT_X11_SCALE_FACTOR=1.0
 
 # Start network applet in the background
 nm-applet &

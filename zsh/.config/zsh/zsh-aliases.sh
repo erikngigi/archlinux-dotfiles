@@ -65,7 +65,8 @@ alias mv='advmv -gu'
 alias Mv='doas advmv -gu'
 
 # hugo server
-alias hugo-serve='hugo serve --port 3000 --buildDrafts --noHTTPCache --ignoreCache --disableFastRender'
+# alias hugo-serve='hugo serve --port 3000 --buildDrafts --noHTTPCache --ignoreCache --disableFastRender'
+alias hugo-serve='hugo serve --port 3000 --buildDrafts'
 # alias hugo-serve='hugo serve --port 3000 --disableFastRender'
 alias tina-serve='npx tinacms dev -c "hugo serve --port 3001 --buildDrafts --noHTTPCache --ignoreCache --disableFastRender"'
 
@@ -201,12 +202,14 @@ alias cod-mw='gaming ~/.wine/my-games/drive_c/Program\ Files\ \(x86\)/Call\ of\ 
 alias outland='gaming ~/.wine/my-games/drive_c/Program\ Files\ \(x86\)/Housemarque/Outland'
 
 # Anime
-alias samurai-champloo='mpv --aid=2 --sid=1 /storage/Tv-Shows/Anime/Samurai\ Champloo'
-alias hells-paradise="mpv --aid=1 --sid=2 /storage/Tv-Shows/Anime/Hells\ Paradise"
+alias ninja-scroll="mpv --aid=2 --sid=1 /storage/Tv-Shows/Anime/Ninja\ Scroll"
 
 # Western Tv-Shows
 alias star-wars-maul="mpv /storage/Tv-Shows/Western/Star\ Wars\ Maul\ -\ Shadow\ Lord"
 alias star-wars-the-clone-wars="mpv /storage/Tv-Shows/Western/Star\ Wars\ The\ Clone\ Wars"
+alias southland="mpv /storage/Tv-Shows/Western/Southland"
+alias the-bear="mpv /storage/Tv-Shows/Western/The\ Bear"
+alias the-shield="mpv /storage/Tv-Shows/Western/The\ Shield"
 alias xmen-97="mpv /storage/Tv-Shows/Western/X-Men\ 97"
 
 # Movies playlist
